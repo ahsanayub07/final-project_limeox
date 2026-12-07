@@ -1,0 +1,38 @@
+{
+  "batch_id": 19,
+  "batch_status": "completed",
+  "started_at": "2026-11-27 14:54:51.595863-08:00",
+  "ended_at": "2026-11-27 14:59:36.822725-08:00",
+  "duration_seconds": 285.23,
+  "new_urls_discovered_since_previous_batch": 0,
+  "urls_attempted": 11,
+  "successful_articles_stored": 0,
+  "of_which_unique": 0,
+  "exact_duplicates": 0,
+  "near_duplicates": 0,
+  "incomplete_articles": 5,
+  "failed_attempts_logged": 6,
+  "average_word_count_successful": null,
+  "average_scraping_seconds_download_plus_extraction": 0.4,
+  "current_total_counted_successful": 693,
+  "target": 50000,
+  "url_status_after_batch": {
+    "failed": 6,
+    "incomplete": 5
+  },
+  "failure_resulting_status": {
+    "failed": 6
+  },
+  "extraction_methods": {
+    "trafilatura": 5
+  },
+  "source_counts": {},
+  "domain_counts": {},
+  "http_error_counts": {
+    "network/other": 6
+  },
+  "retry_attempt_distribution": {
+    "1": 5,
+    "3": 6
+  }
+}

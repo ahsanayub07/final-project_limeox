@@ -1,0 +1,12 @@
+scrapy>=2.11
+feedparser>=6.0
+trafilatura>=1.12
+beautifulsoup4>=4.12
+lxml>=5.0
+requests>=2.31
+psycopg[binary]>=3.2
+PyYAML>=6.0
+python-dotenv>=1.0
+pandas>=2.0
+tldextract>=5.1
+pytest>=8.0

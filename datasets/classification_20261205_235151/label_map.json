@@ -1,0 +1,162 @@
+{
+  "0": {
+    "label": "Inflation, Fed and bonds",
+    "cluster": 0
+  },
+  "1": {
+    "label": "Apps and social media",
+    "cluster": 1
+  },
+  "2": {
+    "label": "Jim Cramer stock advice (CNBC)",
+    "cluster": 2
+  },
+  "3": {
+    "label": "AI and big tech companies",
+    "cluster": 3
+  },
+  "4": {
+    "label": "Pakistan: cities, provinces and ties",
+    "cluster": 4
+  },
+  "5": {
+    "label": "Phones and consumer gadgets",
+    "cluster": 5
+  },
+  "6": {
+    "label": "Crime and police",
+    "cluster": 6
+  },
+  "7": {
+    "label": "Thanksgiving and holidays (US local)",
+    "cluster": 7
+  },
+  "8": {
+    "label": "Animals, species and ancient humans",
+    "cluster": 8
+  },
+  "9": {
+    "label": "Oil and fuel prices",
+    "cluster": 9
+  },
+  "10": {
+    "label": "Courts and US law",
+    "cluster": 10
+  },
+  "11": {
+    "label": "Middle East attacks and militants",
+    "cluster": 11
+  },
+  "12": {
+    "label": "Video games",
+    "cluster": 12
+  },
+  "13": {
+    "label": "Football and world sport",
+    "cluster": 13
+  },
+  "14": {
+    "label": "Startups, founders and venture capital",
+    "cluster": 14
+  },
+  "15": {
+    "label": "Pakistan government and politics",
+    "cluster": 15
+  },
+  "16": {
+    "label": "Economy, prices and taxes",
+    "cluster": 16
+  },
+  "17": {
+    "label": "Brain and mental health research",
+    "cluster": 17
+  },
+  "18": {
+    "label": "Big money and deals",
+    "cluster": 18
+  },
+  "19": {
+    "label": "Data, security and crypto",
+    "cluster": 19
+  },
+  "20": {
+    "label": "Celebrity and family news",
+    "cluster": 20
+  },
+  "21": {
+    "label": "Shopping deals and product sales",
+    "cluster": 21
+  },
+  "22": {
+    "label": "US elections and Congress",
+    "cluster": 22
+  },
+  "23": {
+    "label": "US sports results",
+    "cluster": 23
+  },
+  "24": {
+    "label": "Plants, bacteria and chemistry research",
+    "cluster": 24
+  },
+  "25": {
+    "label": "Music and arts",
+    "cluster": 25
+  },
+  "26": {
+    "label": "Cell and gene research",
+    "cluster": 26
+  },
+  "27": {
+    "label": "Africa news",
+    "cluster": 27
+  },
+  "28": {
+    "label": "Film, TV and streaming",
+    "cluster": 28
+  },
+  "29": {
+    "label": "Accidents and deaths",
+    "cluster": 29
+  },
+  "30": {
+    "label": "France and French news",
+    "cluster": 30
+  },
+  "31": {
+    "label": "Robots, quantum and new technology",
+    "cluster": 31
+  },
+  "32": {
+    "label": "Weather and climate",
+    "cluster": 32
+  },
+  "33": {
+    "label": "Daily stock movers (CNBC)",
+    "cluster": 33
+  },
+  "34": {
+    "label": "Health research (cancer, heart, disease)",
+    "cluster": 34
+  },
+  "35": {
+    "label": "Nvidia and chips",
+    "cluster": 35
+  },
+  "36": {
+    "label": "Stock market and earnings",
+    "cluster": 36
+  },
+  "37": {
+    "label": "War and geopolitics (Trump, Iran, Ukraine)",
+    "cluster": 37
+  },
+  "38": {
+    "label": "Local US city news",
+    "cluster": 38
+  },
+  "39": {
+    "label": "Space and NASA",
+    "cluster": 39
+  }
+}

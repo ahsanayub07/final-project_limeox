@@ -1,0 +1,53 @@
+{
+  "batch_id": 115,
+  "batch_status": "completed",
+  "started_at": "2026-11-28 01:51:59.056586-08:00",
+  "ended_at": "2026-11-28 01:54:29.529823-08:00",
+  "duration_seconds": 150.47,
+  "new_urls_discovered_since_previous_batch": 0,
+  "urls_attempted": 200,
+  "successful_articles_stored": 144,
+  "of_which_unique": 117,
+  "exact_duplicates": 27,
+  "near_duplicates": 0,
+  "incomplete_articles": 27,
+  "failed_attempts_logged": 29,
+  "average_word_count_successful": 470.78,
+  "average_scraping_seconds_download_plus_extraction": 0.77,
+  "current_total_counted_successful": 12641,
+  "target": 50000,
+  "url_status_after_batch": {
+    "success": 144,
+    "failed": 29,
+    "incomplete": 27
+  },
+  "failure_resulting_status": {
+    "failed": 29
+  },
+  "extraction_methods": {
+    "trafilatura": 146,
+    "bs4_paragraphs": 25
+  },
+  "source_counts": {
+    "The Express Tribune": 29,
+    "(unknown)": 27,
+    "TechCrunch": 27,
+    "CBS News": 26,
+    "France 24": 22,
+    "The Verge": 13
+  },
+  "domain_counts": {
+    "tribune.com.pk": 29,
+    "bbc.com": 27,
+    "techcrunch.com": 27,
+    "cbsnews.com": 26,
+    "france24.com": 22,
+    "theverge.com": 13
+  },
+  "http_error_counts": {
+    "404": 29
+  },
+  "retry_attempt_distribution": {
+    "1": 200
+  }
+}

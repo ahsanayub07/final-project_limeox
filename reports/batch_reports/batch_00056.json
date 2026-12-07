@@ -1,0 +1,57 @@
+{
+  "batch_id": 56,
+  "batch_status": "completed",
+  "started_at": "2026-11-27 20:22:19.888745-08:00",
+  "ended_at": "2026-11-27 20:25:05.872098-08:00",
+  "duration_seconds": 165.98,
+  "new_urls_discovered_since_previous_batch": 0,
+  "urls_attempted": 200,
+  "successful_articles_stored": 144,
+  "of_which_unique": 139,
+  "exact_duplicates": 4,
+  "near_duplicates": 1,
+  "incomplete_articles": 34,
+  "failed_attempts_logged": 22,
+  "average_word_count_successful": 466.81,
+  "average_scraping_seconds_download_plus_extraction": 1.75,
+  "current_total_counted_successful": 4030,
+  "target": 50000,
+  "url_status_after_batch": {
+    "success": 144,
+    "incomplete": 34,
+    "failed": 22
+  },
+  "failure_resulting_status": {
+    "failed": 22
+  },
+  "extraction_methods": {
+    "trafilatura": 162,
+    "bs4_paragraphs": 16
+  },
+  "source_counts": {
+    "Gardening Australia": 22,
+    "The Express Tribune": 22,
+    "CNBC": 21,
+    "(unknown)": 20,
+    "France 24": 19,
+    "TechCrunch": 17,
+    "The Verge": 13,
+    "CBS News": 10
+  },
+  "domain_counts": {
+    "abc.net.au": 22,
+    "tribune.com.pk": 22,
+    "cnbc.com": 21,
+    "bbc.com": 20,
+    "france24.com": 19,
+    "techcrunch.com": 17,
+    "theverge.com": 13,
+    "cbsnews.com": 10
+  },
+  "http_error_counts": {
+    "404": 22
+  },
+  "retry_attempt_distribution": {
+    "1": 200
+  }
+}

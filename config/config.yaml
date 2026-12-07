@@ -1,0 +1,81 @@
+project:
+  name: news_scraping_project
+  target_article_count: 50000
+  language: en
+
+feeds:
+  feeds_file: config/feeds.yaml
+
+batch:
+  size: 200
+
+scraper:
+  global_concurrency: 8          # pilot value (RAM is limited); brief allows up to 10
+  per_domain_concurrency: 1
+  download_delay_min: 2          # seconds
+  download_delay_max: 5
+  connect_timeout: 3             # only used by Requests-based tests
+  read_timeout: 7                # only used by Requests-based tests
+  download_timeout: 10           # Scrapy's single timeout (approximate, not a hard wall-clock cap)
+  max_retries: 3
+  retry_backoff_base_seconds: 2
+  obey_robots_txt: true
+  respect_retry_after: true
+  pause_after_blocked_responses: 3   # repeated 403/429 on a domain -> pause that domain
+  pause_minutes: 30
+  # Please put your real contact email below so site owners can reach you.
+  user_agent: "NewsResearchBot/0.1 (academic project; contact: ahsanayubkandaan@gmail.com)"
+  autothrottle:
+    enabled: true
+    start_delay: 2
+    max_delay: 30
+    target_concurrency: 1.0
+
+validation:
+  min_word_count: 150            # will be tuned using real pilot articles
+  min_title_length: 5
+
+deduplication:
+  enabled: true
+  simhash_bits: 64
+  simhash_hamming_threshold: 3   # lower = stricter
+  simhash_blocks: 4
+  near_duplicates_count_toward_target: true
+
+browser_fallback:
+  enabled: false                 # Playwright/Selenium stays off unless the pilot proves it is needed
+  timeout_seconds: 30
+
+database:                        # credentials come from .env, never from this file
+  host_env: DB_HOST
+  port_env: DB_PORT
+  name_env: DB_NAME
+  user_env: DB_USER
+  password_env: DB_PASSWORD
+
+logging:
+  level: INFO
+  directory: data/logs
+  file_name: scraper.log
+
+paths:
+  exports: data/exports
+  logs: data/logs
+  batch_reports: reports/batch_reports
+  final_report: reports/final_report
+rss:
+  connect_timeout: 10            # seconds; generous because your connection is slow
+  read_timeout: 30
+  delay_between_feeds: 2         # polite pause between feed requests
+  max_entries_per_feed: 200
+collection:
+  refresh_when_pending_below: 200     # refresh RSS feeds when fewer URLs than this are waiting
+  refresh_interval_minutes: 10        # never refresh feeds more often than this
+  max_idle_refreshes: 24              # stop after this many refreshes in a row add nothing
+  batch_timeout_minutes: 40           # a batch process running longer than this is stopped
+  max_batch_attempts: 3               # tries per URL across batches
+  retry_base_minutes: 15              # first retry wait; doubles each attempt
+  pause_between_batches_seconds: 3
+  connectivity_check_host: "www.bbc.co.uk"
+  excluded_domains:
+    - news.google.com

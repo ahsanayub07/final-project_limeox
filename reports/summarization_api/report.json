@@ -1,0 +1,196 @@
+{
+  "created_at": "2026-12-02T10:48:34",
+  "raw_rows": 83102,
+  "by_extraction_status": [
+    [
+      "success",
+      63288
+    ],
+    [
+      "incomplete",
+      19814
+    ]
+  ],
+  "by_duplicate_status": [
+    [
+      "unique",
+      79986
+    ],
+    [
+      "near_duplicate",
+      2051
+    ],
+    [
+      "exact_duplicate",
+      1065
+    ]
+  ],
+  "cleaned_rows": 83102,
+  "usable": 62210,
+  "not_usable": 20892,
+  "flags": [
+    [
+      "flag_exact_duplicate",
+      1065
+    ],
+    [
+      "flag_future_date",
+      0
+    ],
+    [
+      "flag_missing_author",
+      33695
+    ],
+    [
+      "flag_missing_content",
+      1
+    ],
+    [
+      "flag_missing_date",
+      1
+    ],
+    [
+      "flag_missing_title",
+      1
+    ],
+    [
+      "flag_mostly_non_latin",
+      7
+    ],
+    [
+      "flag_near_duplicate",
+      2051
+    ],
+    [
+      "flag_not_successful",
+      19814
+    ],
+    [
+      "flag_possible_live_blog",
+      57
+    ],
+    [
+      "flag_possible_paywall",
+      0
+    ],
+    [
+      "flag_too_short",
+      19637
+    ]
+  ],
+  "usable_by_domain": [
+    [
+      "tribune.com.pk",
+      8700
+    ],
+    [
+      "sciencedaily.com",
+      8139
+    ],
+    [
+      "bbc.com",
+      7933
+    ],
+    [
+      "cnbc.com",
+      7750
+    ],
+    [
+      "techcrunch.com",
+      7011
+    ],
+    [
+      "cbsnews.com",
+      6234
+    ],
+    [
+      "abc.net.au",
+      6220
+    ],
+    [
+      "theverge.com",
+      5561
+    ],
+    [
+      "france24.com",
+      3337
+    ],
+    [
+      "theguardian.com",
+      728
+    ],
+    [
+      "dawn.com",
+      322
+    ],
+    [
+      "bbc.co.uk",
+      259
+    ],
+    [
+      "dw.com",
+      15
+    ],
+    [
+      "epaper.dawn.com",
+      1
+    ]
+  ],
+  "eligible": 60159,
+  "summaries_started": true,
+  "summary_status": [
+    [
+      "done",
+      58843
+    ],
+    [
+      "skipped",
+      1316
+    ]
+  ],
+  "summary_reasons": [
+    [
+      "skipped",
+      "description too short",
+      1095
+    ],
+    [
+      "skipped",
+      "no description",
+      221
+    ]
+  ],
+  "summary_models": [
+    [
+      "gemini-3.5-flash-lite",
+      58843
+    ]
+  ],
+  "avg_summary_words": 14.9,
+  "usable_by_country": [
+    [
+      "USA",
+      34695
+    ],
+    [
+      "Pakistan",
+      9023
+    ],
+    [
+      "United Kingdom",
+      8920
+    ],
+    [
+      "Australia",
+      6220
+    ],
+    [
+      "France",
+      3337
+    ],
+    [
+      "Germany",
+      15
+    ]
+  ]
+}

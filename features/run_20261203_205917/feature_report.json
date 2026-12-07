@@ -1,0 +1,207 @@
+{
+  "created_at": "2026-12-03T20:59:27",
+  "articles": 2000,
+  "text_source_counts": {
+    "summary": 1924,
+    "fallback": 76
+  },
+  "average_text_words": 27.4,
+  "tfidf_matrix_shape": [
+    2000,
+    1641
+  ],
+  "svd_dimensions": 200,
+  "svd_explained_variance": 0.4535,
+  "embeddings_shape": null,
+  "metadata_columns": [
+    "log_word_count",
+    "log_text_words",
+    "title_words",
+    "year",
+    "has_summary"
+  ],
+  "top_terms_by_mean_tfidf": [
+    [
+      "ai",
+      0.01891
+    ],
+    [
+      "new",
+      0.01687
+    ],
+    [
+      "bbc",
+      0.01364
+    ],
+    [
+      "news",
+      0.01163
+    ],
+    [
+      "audio",
+      0.01097
+    ],
+    [
+      "bbc audio",
+      0.0107
+    ],
+    [
+      "latest",
+      0.01056
+    ],
+    [
+      "friday",
+      0.01053
+    ],
+    [
+      "people",
+      0.0094
+    ],
+    [
+      "pakistan",
+      0.0092
+    ],
+    [
+      "world",
+      0.0091
+    ],
+    [
+      "black",
+      0.00877
+    ],
+    [
+      "year",
+      0.00857
+    ],
+    [
+      "garden",
+      0.00817
+    ],
+    [
+      "la",
+      0.00803
+    ],
+    [
+      "uk",
+      0.00767
+    ],
+    [
+      "black friday",
+      0.00716
+    ],
+    [
+      "years",
+      0.00712
+    ],
+    [
+      "discusses",
+      0.00669
+    ],
+    [
+      "says",
+      0.00632
+    ],
+    [
+      "le",
+      0.00628
+    ],
+    [
+      "trump",
+      0.00612
+    ],
+    [
+      "weekend",
+      0.0061
+    ],
+    [
+      "women",
+      0.00609
+    ],
+    [
+      "time",
+      0.00602
+    ],
+    [
+      "tech",
+      0.006
+    ],
+    [
+      "thanksgiving",
+      0.00599
+    ],
+    [
+      "market",
+      0.0059
+    ],
+    [
+      "work",
+      0.00568
+    ],
+    [
+      "following",
+      0.00563
+    ],
+    [
+      "australia",
+      0.00554
+    ],
+    [
+      "series",
+      0.00553
+    ],
+    [
+      "explores",
+      0.00549
+    ],
+    [
+      "cnbc",
+      0.00548
+    ],
+    [
+      "like",
+      0.00547
+    ],
+    [
+      "government",
+      0.00544
+    ],
+    [
+      "nvidia",
+      0.00538
+    ],
+    [
+      "deals",
+      0.0053
+    ],
+    [
+      "jobs",
+      0.00527
+    ],
+    [
+      "video",
+      0.00525
+    ]
+  ],
+  "articles_by_domain": {
+    "theguardian.com": 417,
+    "abc.net.au": 201,
+    "tribune.com.pk": 198,
+    "techcrunch.com": 185,
+    "bbc.co.uk": 180,
+    "france24.com": 154,
+    "cnbc.com": 153,
+    "dawn.com": 146,
+    "bbc.com": 131,
+    "theverge.com": 98,
+    "cbsnews.com": 74,
+    "sciencedaily.com": 60,
+    "dw.com": 2,
+    "epaper.dawn.com": 1
+  },
+  "seconds": 15.5,
+  "notes": [
+    "Website name is not part of any feature vector.",
+    "Row order is the same in every file and in articles_meta.csv.",
+    "Fallback rows use title + description + the first article words."
+  ]
+}

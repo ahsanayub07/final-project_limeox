@@ -1,0 +1,220 @@
+{
+  "created_at": "2026-12-03T21:28:45",
+  "articles": 57254,
+  "audio_programme_pages_found": 2905,
+  "audio_programme_pages_kept": false,
+  "brand_stop_words": [
+    "bbc",
+    "cnbc",
+    "cbs",
+    "cbsnews",
+    "techcrunch",
+    "theverge",
+    "npr",
+    "sciencedaily",
+    "epaper"
+  ],
+  "text_source_counts": {
+    "summary": 55945,
+    "fallback": 1309
+  },
+  "average_text_words": 25.6,
+  "tfidf_matrix_shape": [
+    57254,
+    28402
+  ],
+  "svd_dimensions": 200,
+  "svd_explained_variance": 0.1273,
+  "embeddings_shape": null,
+  "metadata_columns": [
+    "log_word_count",
+    "log_text_words",
+    "title_words",
+    "year",
+    "has_summary"
+  ],
+  "top_terms_by_mean_tfidf": [
+    [
+      "new",
+      0.01105
+    ],
+    [
+      "ai",
+      0.00861
+    ],
+    [
+      "garden",
+      0.00556
+    ],
+    [
+      "says",
+      0.00482
+    ],
+    [
+      "year",
+      0.00475
+    ],
+    [
+      "people",
+      0.00446
+    ],
+    [
+      "trump",
+      0.00445
+    ],
+    [
+      "researchers",
+      0.00437
+    ],
+    [
+      "world",
+      0.00394
+    ],
+    [
+      "plants",
+      0.00381
+    ],
+    [
+      "market",
+      0.00367
+    ],
+    [
+      "discusses",
+      0.00351
+    ],
+    [
+      "help",
+      0.00351
+    ],
+    [
+      "news",
+      0.00349
+    ],
+    [
+      "week",
+      0.00346
+    ],
+    [
+      "la",
+      0.00341
+    ],
+    [
+      "study",
+      0.00341
+    ],
+    [
+      "tech",
+      0.00335
+    ],
+    [
+      "pakistan",
+      0.00331
+    ],
+    [
+      "years",
+      0.00331
+    ],
+    [
+      "data",
+      0.00329
+    ],
+    [
+      "stock",
+      0.00327
+    ],
+    [
+      "apple",
+      0.00327
+    ],
+    [
+      "shares",
+      0.00317
+    ],
+    [
+      "episode",
+      0.00315
+    ],
+    [
+      "report",
+      0.00314
+    ],
+    [
+      "weekend",
+      0.00307
+    ],
+    [
+      "time",
+      0.00305
+    ],
+    [
+      "day",
+      0.00304
+    ],
+    [
+      "visits",
+      0.00301
+    ],
+    [
+      "high",
+      0.00301
+    ],
+    [
+      "podcast",
+      0.00299
+    ],
+    [
+      "ceo",
+      0.00297
+    ],
+    [
+      "equity",
+      0.00296
+    ],
+    [
+      "police",
+      0.00292
+    ],
+    [
+      "home",
+      0.00289
+    ],
+    [
+      "following",
+      0.00286
+    ],
+    [
+      "startup",
+      0.00283
+    ],
+    [
+      "jobs",
+      0.00282
+    ],
+    [
+      "explores",
+      0.00281
+    ]
+  ],
+  "articles_by_domain": {
+    "tribune.com.pk": 8688,
+    "cnbc.com": 7715,
+    "sciencedaily.com": 7133,
+    "techcrunch.com": 6340,
+    "cbsnews.com": 6227,
+    "abc.net.au": 6040,
+    "theverge.com": 5561,
+    "bbc.com": 4902,
+    "france24.com": 3333,
+    "theguardian.com": 728,
+    "dawn.com": 312,
+    "bbc.co.uk": 259,
+    "dw.com": 15,
+    "epaper.dawn.com": 1
+  },
+  "seconds": 30.4,
+  "notes": [
+    "Website name is not part of any feature vector.",
+    "Row order is the same in every file and in articles_meta.csv.",
+    "Fallback rows use title + description + the first article words."
+  ]
+}

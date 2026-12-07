@@ -1,0 +1,57 @@
+{
+  "batch_id": 15,
+  "batch_status": "completed",
+  "started_at": "2026-11-27 14:40:17.927238-08:00",
+  "ended_at": "2026-11-27 14:45:13.215811-08:00",
+  "duration_seconds": 295.29,
+  "new_urls_discovered_since_previous_batch": 35,
+  "urls_attempted": 50,
+  "successful_articles_stored": 42,
+  "of_which_unique": 42,
+  "exact_duplicates": 0,
+  "near_duplicates": 0,
+  "incomplete_articles": 2,
+  "failed_attempts_logged": 6,
+  "average_word_count_successful": 699.81,
+  "average_scraping_seconds_download_plus_extraction": 0.34,
+  "current_total_counted_successful": 566,
+  "target": 50000,
+  "url_status_after_batch": {
+    "success": 42,
+    "failed": 6,
+    "incomplete": 2
+  },
+  "failure_resulting_status": {
+    "failed": 6
+  },
+  "extraction_methods": {
+    "trafilatura": 44
+  },
+  "source_counts": {
+    "BBC News": 11,
+    "The Guardian": 10,
+    "ABC News (Australia)": 9,
+    "The Verge": 4,
+    "CBS News": 3,
+    "CNBC": 2,
+    "France 24": 1,
+    "© Henny Ray Abrams, AP": 1,
+    "© Michael Shtekel, AP": 1
+  },
+  "domain_counts": {
+    "bbc.co.uk": 11,
+    "theguardian.com": 10,
+    "abc.net.au": 9,
+    "theverge.com": 4,
+    "cbsnews.com": 3,
+    "france24.com": 3,
+    "cnbc.com": 2
+  },
+  "http_error_counts": {
+    "network/other": 6
+  },
+  "retry_attempt_distribution": {
+    "1": 44,
+    "3": 6
+  }
+}

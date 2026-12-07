@@ -1,0 +1,58 @@
+{
+  "batch_id": 119,
+  "batch_status": "completed",
+  "started_at": "2026-11-28 08:58:18.878320-08:00",
+  "ended_at": "2026-11-28 09:03:51.224487-08:00",
+  "duration_seconds": 332.35,
+  "new_urls_discovered_since_previous_batch": 0,
+  "urls_attempted": 200,
+  "successful_articles_stored": 120,
+  "of_which_unique": 110,
+  "exact_duplicates": 0,
+  "near_duplicates": 10,
+  "incomplete_articles": 38,
+  "failed_attempts_logged": 42,
+  "average_word_count_successful": 421.47,
+  "average_scraping_seconds_download_plus_extraction": 1.17,
+  "current_total_counted_successful": 13108,
+  "target": 50000,
+  "url_status_after_batch": {
+    "success": 120,
+    "incomplete": 38,
+    "failed": 37,
+    "retryable": 5
+  },
+  "failure_resulting_status": {
+    "retryable": 5,
+    "failed": 37
+  },
+  "extraction_methods": {
+    "trafilatura": 144,
+    "bs4_paragraphs": 14
+  },
+  "source_counts": {
+    "The Express Tribune": 27,
+    "CBS News": 23,
+    "(unknown)": 22,
+    "TechCrunch": 21,
+    "France 24": 14,
+    "The Verge": 13
+  },
+  "domain_counts": {
+    "tribune.com.pk": 27,
+    "cbsnews.com": 23,
+    "bbc.com": 22,
+    "techcrunch.com": 21,
+    "france24.com": 14,
+    "theverge.com": 13
+  },
+  "http_error_counts": {
+    "404": 29,
+    "403": 8,
+    "network/other": 5
+  },
+  "retry_attempt_distribution": {
+    "1": 199,
+    "3": 1
+  }
+}

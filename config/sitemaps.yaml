@@ -1,0 +1,20 @@
+# Publishers whose own robots.txt sitemaps we read. Set enabled: false to skip one.
+settings:
+  max_new_urls_per_domain_per_run: 5000
+  max_sitemap_files_per_domain_per_run: 100
+  delay_seconds: 2
+  timeout_seconds: 30
+domains:
+  - {host: "www.bbc.com", enabled: true}
+  - {host: "www.theguardian.com", enabled: true}
+  - {host: "www.cbsnews.com", enabled: true}
+  - {host: "www.abc.net.au", enabled: true}
+  - {host: "www.dawn.com", enabled: true}
+  - {host: "tribune.com.pk", enabled: true}
+  - {host: "techcrunch.com", enabled: true}
+  - {host: "arstechnica.com", enabled: true}
+  - {host: "www.theverge.com", enabled: true}
+  - {host: "www.sciencedaily.com", enabled: true}
+  - {host: "www.cnbc.com", enabled: true}
+  - {host: "www.france24.com", enabled: true}
+  - {host: "www.npr.org", enabled: true}

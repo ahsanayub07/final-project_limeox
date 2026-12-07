@@ -1,0 +1,52 @@
+{
+  "batch_id": 190,
+  "batch_status": "completed",
+  "started_at": "2026-11-28 20:30:01.886456-08:00",
+  "ended_at": "2026-11-28 20:35:19.181448-08:00",
+  "duration_seconds": 317.29,
+  "new_urls_discovered_since_previous_batch": 0,
+  "urls_attempted": 200,
+  "successful_articles_stored": 140,
+  "of_which_unique": 133,
+  "exact_duplicates": 0,
+  "near_duplicates": 7,
+  "incomplete_articles": 60,
+  "failed_attempts_logged": 0,
+  "average_word_count_successful": 561.64,
+  "average_scraping_seconds_download_plus_extraction": 1.07,
+  "current_total_counted_successful": 21924,
+  "target": 50000,
+  "url_status_after_batch": {
+    "success": 140,
+    "incomplete": 60
+  },
+  "failure_resulting_status": {},
+  "extraction_methods": {
+    "trafilatura": 165,
+    "bs4_paragraphs": 35
+  },
+  "source_counts": {
+    "The Express Tribune": 22,
+    "(unknown)": 22,
+    "CNBC": 22,
+    "France 24": 21,
+    "ScienceDaily": 20,
+    "TechCrunch": 18,
+    "The Verge": 13,
+    "ABC listen": 2
+  },
+  "domain_counts": {
+    "tribune.com.pk": 22,
+    "cnbc.com": 22,
+    "bbc.com": 22,
+    "france24.com": 21,
+    "sciencedaily.com": 20,
+    "techcrunch.com": 18,
+    "theverge.com": 13,
+    "abc.net.au": 2
+  },
+  "http_error_counts": {},
+  "retry_attempt_distribution": {
+    "1": 200
+  }
+}

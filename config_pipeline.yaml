@@ -1,0 +1,72 @@
+# config_pipeline.yaml
+# Record of the settings used in steps 1 to 5 (scraping to clustering).
+# The scripts do NOT read this file; the values below are copied from the scripts and from the
+# project documentation. The settings of steps 5 to 10 are in config_classification.yaml,
+# which the scripts do read.
+# Credentials are never stored here: use the .env file (DB password, API key). Do not submit .env.
+
+scraping:                       # step 1 (values from the documentation, "Main settings")
+  first_pilot: {links_per_batch: 50, requests_at_once: 5, per_website: 1, delay_seconds: [2, 5]}
+  threads: 8
+  per_website_requests_at_once: 1
+  download_timeout_seconds: 10
+  max_page_size_mb: 5
+  retries: 3
+  max_attempts_per_link: 3
+  retry_base_wait_minutes: 15
+  blocked_responses: [403, 429]
+  pause_after_blocked_responses: 3
+  pause_minutes: 30
+  respect_robots_txt: true
+  database: {name: news_scraping, tables: [articles, articles_cleaned, article_summaries]}
+
+cleaning:                       # step 2
+  remove_html_tags: true
+  decode_html_entities: true
+  unicode_normalisation: NFKC
+  remove_hidden_characters: true
+  remove_repeated_website_text: true
+  lowercase: false              # kept for transformer models
+  stemming: false
+  remove_stop_words: false
+  duplicates:
+    url: sha256
+    exact_text: hash_of_cleaned_content
+    near_duplicate: {method: simhash, bits: 64, max_bit_difference: 3}
+
+summarization:                  # AI summary used as feature input (summarize_descriptions.py)
+  model: gemini-3.5-flash-lite
+  batch_descriptions_per_request: 25
+  max_requests_per_minute: 8
+  min_description_words: 5
+  max_description_words: 150
+  max_summary_words: 40
+
+features:                       # step 3 (feature_engineering.py)
+  input: title + AI summary
+  tfidf:
+    lowercase: true
+    token_pattern: letters_only_words
+    ngram_range: [1, 2]
+    min_df: 5
+    max_df: 0.5
+    sublinear_tf: true
+    max_features: 50000
+    stop_words: english_plus_brand_names
+  svd: {components: 200, random_state: 42, explained_variance: 0.127}
+  embeddings: {model: sentence-transformers/all-MiniLM-L6-v2, dimensions: 384, batch_size: 64, device: colab_t4}
+  articles_with_features: 57254
+
+clustering:                     # step 4 (cluster_articles_v2.py)
+  algorithm: kmeans
+  features: embeddings
+  k_tried: [30, 40, 50, 60]
+  k_final: 40
+  n_init: 3
+  random_state: 42
+  quality_scores: {silhouette: "0.045 to 0.050", davies_bouldin: "4.2 to 4.5"}   # not used to pick k
+  flagged_not_deleted: {round1: 7550, round2: 4250, round3: 546, total: 12346}
+  clean_articles: 44908
+  cluster_names: assigned_by_hand       # see final_export_*/cluster_summary.csv
+
+labels_and_classification: config_classification.yaml   # steps 5 to 10: split, model, loss, training, evaluation

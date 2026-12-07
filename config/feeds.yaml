@@ -1,0 +1,56 @@
+# Add or remove feeds here. No code changes needed.
+# enabled: false = listed but skipped by "discover" (the "check-feeds" test still tests it).
+# source = the publisher name stored with each entry (Google News entries carry their own source).
+feeds:
+  # ---------- Google News (links may point to Google, we measure this) ----------
+  - {name: "Google News: Top Stories", url: "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: World", url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Nation", url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Business", url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Technology", url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Science", url: "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Health", url: "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Sports", url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+  - {name: "Google News: Entertainment", url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en", type: google_news, enabled: false}
+
+  # ---------- BBC ----------
+  - {name: "BBC: Top Stories", url: "https://feeds.bbci.co.uk/news/rss.xml", type: publisher, source: "BBC News", enabled: true}
+  - {name: "BBC: World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", type: publisher, source: "BBC News", enabled: true}
+  - {name: "BBC: Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml", type: publisher, source: "BBC News", enabled: true}
+  - {name: "BBC: Technology", url: "https://feeds.bbci.co.uk/news/technology/rss.xml", type: publisher, source: "BBC News", enabled: true}
+  - {name: "BBC: Science", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", type: publisher, source: "BBC News", enabled: true}
+  - {name: "BBC: Health", url: "https://feeds.bbci.co.uk/news/health/rss.xml", type: publisher, source: "BBC News", enabled: true}
+
+  # ---------- The Guardian ----------
+  - {name: "Guardian: International", url: "https://www.theguardian.com/international/rss", type: publisher, source: "The Guardian", enabled: true}
+  - {name: "Guardian: World", url: "https://www.theguardian.com/world/rss", type: publisher, source: "The Guardian", enabled: true}
+  - {name: "Guardian: Business", url: "https://www.theguardian.com/business/rss", type: publisher, source: "The Guardian", enabled: true}
+  - {name: "Guardian: Technology", url: "https://www.theguardian.com/technology/rss", type: publisher, source: "The Guardian", enabled: true}
+  - {name: "Guardian: Science", url: "https://www.theguardian.com/science/rss", type: publisher, source: "The Guardian", enabled: true}
+  - {name: "Guardian: Sport", url: "https://www.theguardian.com/sport/rss", type: publisher, source: "The Guardian", enabled: true}
+
+  # ---------- NPR ----------
+  - {name: "NPR: News", url: "https://feeds.npr.org/1001/rss.xml", type: publisher, source: "NPR", enabled: true}
+  - {name: "NPR: World", url: "https://feeds.npr.org/1004/rss.xml", type: publisher, source: "NPR", enabled: true}
+  - {name: "NPR: Business", url: "https://feeds.npr.org/1006/rss.xml", type: publisher, source: "NPR", enabled: true}
+  - {name: "NPR: Technology", url: "https://feeds.npr.org/1019/rss.xml", type: publisher, source: "NPR", enabled: true}
+
+  # ---------- Other international and regional ----------
+  - {name: "Al Jazeera: All", url: "https://www.aljazeera.com/xml/rss/all.xml", type: publisher, source: "Al Jazeera", enabled: true}
+  - {name: "Sky News: Home", url: "https://feeds.skynews.com/feeds/rss/home.xml", type: publisher, source: "Sky News", enabled: true}
+  - {name: "Sky News: World", url: "https://feeds.skynews.com/feeds/rss/world.xml", type: publisher, source: "Sky News", enabled: true}
+  - {name: "DW: All English", url: "https://rss.dw.com/rdf/rss-en-all", type: publisher, source: "Deutsche Welle", enabled: true}
+  - {name: "France 24: English", url: "https://www.france24.com/en/rss", type: publisher, source: "France 24", enabled: true}
+  - {name: "ABC Australia: Top", url: "https://www.abc.net.au/news/feed/51120/rss.xml", type: publisher, source: "ABC News (Australia)", enabled: true}
+  - {name: "CBS News: Latest", url: "https://www.cbsnews.com/latest/rss/main", type: publisher, source: "CBS News", enabled: true}
+  - {name: "CNBC: Top News", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", type: publisher, source: "CNBC", enabled: true}
+  - {name: "Dawn: Home", url: "https://www.dawn.com/feeds/home", type: publisher, source: "Dawn", enabled: true}
+  - {name: "Express Tribune: Home", url: "https://tribune.com.pk/feed/home", type: publisher, source: "The Express Tribune", enabled: true}
+  - {name: "The Hindu: International", url: "https://www.thehindu.com/news/international/feeder/default.rss", type: publisher, source: "The Hindu", enabled: true}
+  - {name: "Times of India: Top Stories", url: "https://timesofindia.indiatimes.com/rssfeedstopstories.cms", type: publisher, source: "The Times of India", enabled: true}
+
+  # ---------- Technology and science ----------
+  - {name: "TechCrunch", url: "https://techcrunch.com/feed/", type: publisher, source: "TechCrunch", enabled: true}
+  - {name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", type: publisher, source: "Ars Technica", enabled: true}
+  - {name: "The Verge", url: "https://www.theverge.com/rss/index.xml", type: publisher, source: "The Verge", enabled: true}
+  - {name: "ScienceDaily: All", url: "https://www.sciencedaily.com/rss/all.xml", type: publisher, source: "ScienceDaily", enabled: true}

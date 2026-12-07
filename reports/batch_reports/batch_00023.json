@@ -1,0 +1,52 @@
+{
+  "batch_id": 23,
+  "batch_status": "completed",
+  "started_at": "2026-11-27 15:44:00.678039-08:00",
+  "ended_at": "2026-11-27 16:08:11.964052-08:00",
+  "duration_seconds": 1451.29,
+  "new_urls_discovered_since_previous_batch": 156,
+  "urls_attempted": 50,
+  "successful_articles_stored": 11,
+  "of_which_unique": 11,
+  "exact_duplicates": 0,
+  "near_duplicates": 0,
+  "incomplete_articles": 0,
+  "failed_attempts_logged": 39,
+  "average_word_count_successful": 497.18,
+  "average_scraping_seconds_download_plus_extraction": 0.33,
+  "current_total_counted_successful": 714,
+  "target": 50000,
+  "url_status_after_batch": {
+    "retryable": 35,
+    "success": 11,
+    "failed": 4
+  },
+  "failure_resulting_status": {
+    "retryable": 35,
+    "failed": 4
+  },
+  "extraction_methods": {
+    "trafilatura": 11
+  },
+  "source_counts": {
+    "ABC News (Australia)": 5,
+    "The Verge": 3,
+    "The Guardian": 2,
+    "CBS News": 1
+  },
+  "domain_counts": {
+    "abc.net.au": 5,
+    "theverge.com": 3,
+    "theguardian.com": 2,
+    "cbsnews.com": 1
+  },
+  "http_error_counts": {
+    "network/other": 35,
+    "403": 4
+  },
+  "retry_attempt_distribution": {
+    "1": 46,
+    "2": 1,
+    "3": 3
+  }
+}

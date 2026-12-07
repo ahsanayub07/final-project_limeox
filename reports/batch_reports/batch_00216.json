@@ -1,0 +1,67 @@
+{
+  "batch_id": 216,
+  "batch_status": "completed",
+  "started_at": "2026-11-29 01:15:01.249826-08:00",
+  "ended_at": "2026-11-29 02:17:18.346517-08:00",
+  "duration_seconds": 3737.1,
+  "new_urls_discovered_since_previous_batch": null,
+  "urls_attempted": 6757,
+  "successful_articles_stored": 5076,
+  "of_which_unique": 4706,
+  "exact_duplicates": 115,
+  "near_duplicates": 255,
+  "incomplete_articles": 1634,
+  "failed_attempts_logged": 47,
+  "average_word_count_successful": 514.23,
+  "average_scraping_seconds_download_plus_extraction": 4.83,
+  "current_total_counted_successful": 31705,
+  "target": 50000,
+  "url_status_after_batch": {
+    "success": 5076,
+    "incomplete": 1634,
+    "retryable": 24,
+    "failed": 23
+  },
+  "failure_resulting_status": {
+    "failed": 23,
+    "retryable": 24
+  },
+  "extraction_methods": {
+    "trafilatura": 6013,
+    "bs4_paragraphs": 697
+  },
+  "source_counts": {
+    "ScienceDaily": 803,
+    "The Express Tribune": 761,
+    "Gardening Australia": 745,
+    "(unknown)": 662,
+    "TechCrunch": 652,
+    "CNBC": 617,
+    "The Verge": 363,
+    "CBS News": 319,
+    "France 24": 78,
+    "Dawn": 42,
+    "the Guardian": 34
+  },
+  "domain_counts": {
+    "sciencedaily.com": 803,
+    "tribune.com.pk": 766,
+    "abc.net.au": 745,
+    "bbc.com": 656,
+    "techcrunch.com": 652,
+    "cnbc.com": 617,
+    "theverge.com": 363,
+    "cbsnews.com": 319,
+    "france24.com": 78,
+    "dawn.com": 43,
+    "theguardian.com": 34
+  },
+  "http_error_counts": {
+    "network/other": 28,
+    "403": 11,
+    "404": 8
+  },
+  "retry_attempt_distribution": {
+    "1": 6757
+  }
+}

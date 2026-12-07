@@ -1,0 +1,18 @@
+Lead-3 baseline on validation: 1,844 articles (F1 scores x 100)
+  rouge1: 23.67
+  rouge2: 10.68
+  rougeL: 18.83
+
+ROUGE-1 by website:
+  cnbc.com: 25.75  (482 articles)
+  bbc.com: 18.30  (459 articles)
+  cbsnews.com: 37.87  (246 articles)
+  abc.net.au: 23.44  (245 articles)
+  theverge.com: 13.72  (175 articles)
+  techcrunch.com: 26.32  (85 articles)
+  theguardian.com: 19.19  (77 articles)
+  bbc.co.uk: 20.60  (31 articles)
+  tribune.com.pk: 25.50  (30 articles)
+  dawn.com: 18.34  (11 articles)
+  dw.com: 22.53  (2 articles)
+  sciencedaily.com: 13.64  (1 articles)
