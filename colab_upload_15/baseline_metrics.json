@@ -1,0 +1,33 @@
+{
+  "dataset": "D:\\transformer project\\datasets_15\\classification_20261207_190356",
+  "train_seconds": 145.2,
+  "iterations": 116,
+  "validation": {
+    "accuracy": 0.7629646116180726,
+    "samples": 4493,
+    "macro": {
+      "precision": 0.7670349995840418,
+      "recall": 0.7617605794783867,
+      "f1": 0.7637779597055718
+    },
+    "weighted": {
+      "precision": 0.7651045101819535,
+      "recall": 0.7629646116180726,
+      "f1": 0.7634827235975682
+    }
+  },
+  "test": {
+    "accuracy": 0.7003119429590018,
+    "samples": 4488,
+    "macro": {
+      "precision": 0.7586369504199937,
+      "recall": 0.7117982451803031,
+      "f1": 0.7216695109703787
+    },
+    "weighted": {
+      "precision": 0.7477616409470631,
+      "recall": 0.7003119429590018,
+      "f1": 0.7070218755934333
+    }
+  }
+}

@@ -1,0 +1,16 @@
+﻿label_id,label,train,validation,test,total
+0,"Science, space and nature research",2879,360,360,3599
+1,"Startups, business and tech leaders",3029,379,378,3786
+2,"Courts, law and Trump",2545,319,318,3182
+3,Sports results,1812,227,226,2265
+4,War and world politics,1891,237,236,2364
+5,"Local US news, elections and weather",2725,341,340,3406
+6,"Film, TV, culture and people",2875,360,359,3594
+7,Pakistan news and politics,1757,220,219,2196
+8,"Crime, police and accidents",2114,264,264,2642
+9,"Gadgets, apps and consumer tech",3557,445,444,4446
+10,Stock market and earnings,2244,280,281,2805
+11,AI and big tech companies,2304,288,288,2880
+12,"Economy, oil, inflation and rates",2000,249,250,2499
+13,"Cell, gene and disease research",1769,221,221,2211
+14,"Health, brain and public health studies",2426,303,304,3033

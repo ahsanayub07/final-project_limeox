@@ -21,3 +21,5 @@ __pycache__/
 *.dump
 *.zip
 *.bak
+
+!samples/*.csv

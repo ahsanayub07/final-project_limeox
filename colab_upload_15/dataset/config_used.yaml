@@ -1,0 +1,46 @@
+# config_classification_15.yaml: settings of the 15-cluster version (steps 5 to 10).
+# data.export_folder may contain * : the newest matching folder is used.
+# data.label_groups_file is empty because the 15 categories are real KMeans clusters (k = 15).
+data:
+  export_folder: features\run_20261203_212825\final_export_k15_*
+  content_chars: 1500
+  min_input_words: 20
+  min_class_size: 100
+  output_root: datasets_15
+  input_mode: summary_plus_content
+  label_groups_file: ''
+split:
+  train: 0.8
+  validation: 0.1
+  test: 0.1
+  seed: 42
+baseline:
+  model: tfidf + logistic regression
+  max_features: 100000
+  ngram_range:
+  - 1
+  - 2
+  min_df: 3
+  C: 4.0
+  max_iter: 300
+model:
+  name: distilroberta-base
+  max_length: 384
+training:
+  epochs: 4
+  batch_size: 32
+  learning_rate: 3.0e-05
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  optimizer: adamw
+  loss: cross_entropy
+  class_weights: false
+  fp16: true
+  seed: 42
+evaluation:
+  averages:
+  - macro
+  - weighted
+  per_class: true
+  confusion_matrix: true
+  

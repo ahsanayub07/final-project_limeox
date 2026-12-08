@@ -1,0 +1,62 @@
+{
+  "0": {
+    "label": "Science, space and nature research",
+    "cluster": 0
+  },
+  "1": {
+    "label": "Startups, business and tech leaders",
+    "cluster": 1
+  },
+  "2": {
+    "label": "Courts, law and Trump",
+    "cluster": 2
+  },
+  "3": {
+    "label": "Sports results",
+    "cluster": 3
+  },
+  "4": {
+    "label": "War and world politics",
+    "cluster": 4
+  },
+  "5": {
+    "label": "Local US news, elections and weather",
+    "cluster": 5
+  },
+  "6": {
+    "label": "Film, TV, culture and people",
+    "cluster": 6
+  },
+  "7": {
+    "label": "Pakistan news and politics",
+    "cluster": 7
+  },
+  "8": {
+    "label": "Crime, police and accidents",
+    "cluster": 8
+  },
+  "9": {
+    "label": "Gadgets, apps and consumer tech",
+    "cluster": 9
+  },
+  "10": {
+    "label": "Stock market and earnings",
+    "cluster": 10
+  },
+  "11": {
+    "label": "AI and big tech companies",
+    "cluster": 11
+  },
+  "12": {
+    "label": "Economy, oil, inflation and rates",
+    "cluster": 12
+  },
+  "13": {
+    "label": "Cell, gene and disease research",
+    "cluster": 13
+  },
+  "14": {
+    "label": "Health, brain and public health studies",
+    "cluster": 14
+  }
+}

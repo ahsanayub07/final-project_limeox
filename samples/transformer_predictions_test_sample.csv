@@ -1,0 +1,7 @@
+﻿article_id,true_label,predicted_label,correct
+3652,War and world politics,War and world politics,True
+80278,Stock market and earnings,Stock market and earnings,True
+18639,"Startups, business and tech leaders","Startups, business and tech leaders",True
+20359,"Gadgets, apps and consumer tech","Gadgets, apps and consumer tech",True
+14369,"Startups, business and tech leaders","Gadgets, apps and consumer tech",False
+22272,"Startups, business and tech leaders","Startups, business and tech leaders",True

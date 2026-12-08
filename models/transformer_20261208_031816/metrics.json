@@ -1,0 +1,35 @@
+{
+  "model": "distilroberta-base",
+  "device": "cuda",
+  "smoke_test": false,
+  "best_epoch": 4,
+  "train_seconds": 1585.7,
+  "validation": {
+    "accuracy": 0.8562207878922768,
+    "samples": 4493,
+    "macro": {
+      "precision": 0.8557444318002843,
+      "recall": 0.8587347329517185,
+      "f1": 0.8569204117306105
+    },
+    "weighted": {
+      "precision": 0.8563036892921309,
+      "recall": 0.8562207878922768,
+      "f1": 0.8559694177681579
+    }
+  },
+  "test": {
+    "accuracy": 0.8360071301247772,
+    "samples": 4488,
+    "macro": {
+      "precision": 0.8493727732480114,
+      "recall": 0.8399497156604315,
+      "f1": 0.8425623498514038
+    },
+    "weighted": {
+      "precision": 0.8412451083550561,
+      "recall": 0.8360071301247772,
+      "f1": 0.8361173733705454
+    }
+  }
+}

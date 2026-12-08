@@ -1,0 +1,168 @@
+"""Detailed clustering report: for every cluster its name, size, centroid, inertia, spread,
+nearest clusters, top words, websites and the most typical articles. Nothing is changed or deleted.
+
+Run from D:\\transformer project with the .venv active:
+  python cluster_details.py
+
+It reads (only reads):
+  features\\run_20261203_212825\\features_embeddings.npy, articles_meta.csv, tfidf_sparse.npz, tfidf_vocabulary.json
+  features\\run_20261203_212825\\clustering_20261205_035718_embeddings\\labels_k40.csv   (the final KMeans, k = 40)
+  features\\run_20261203_212825\\clustering_20261205_035718_embeddings\\scan_summary.csv (inertia written by KMeans)
+  the newest final_export_* folder: cluster_summary.csv (cluster names), articles_final.csv (clean flags)
+
+It writes a NEW folder  <final_export>\\cluster_details_<date_time>\\  with:
+  cluster_details.md        the report: overall numbers and one block per cluster
+  cluster_details.csv       one row per cluster (name, size, clean size, inertia, spread, nearest cluster, ...)
+  centroids_k40.csv         the centroid (mean embedding, 384 numbers) of every cluster
+  centroid_similarity.csv   cosine similarity between every pair of centroids
+Existing files are never overwritten.
+
+Notes:
+  - KMeans does not save its centroids. They are recomputed here as the mean embedding of the articles
+    in each cluster, which is what KMeans centroids are when it has converged.
+  - Inertia = sum of squared distances of the articles to their cluster centroid (lower = tighter).
+"""
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+RUN_DEFAULT = Path("features") / "run_20261203_212825"
+CLUSTERING = "clustering_20261205_035718_embeddings"
+
+
+def newest_export(run):
+    folders = sorted(Path(run).glob("final_export_*"))
+    if not folders:
+        raise SystemExit("No final_export_* folder found. Run export_final.py first.")
+    return folders[-1]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", default=str(RUN_DEFAULT))
+    ap.add_argument("--clustering", default=CLUSTERING)
+    ap.add_argument("--export", default="", help="a final_export folder (default: the newest)")
+    ap.add_argument("--k", type=int, default=40)
+    args = ap.parse_args()
+    run = Path(args.run)
+    folder = run / args.clustering
+    export = Path(args.export) if args.export else newest_export(run)
+
+    import scipy.sparse as sp
+    x = np.load(run / "features_embeddings.npy").astype(np.float64)
+    meta = pd.read_csv(run / "articles_meta.csv")
+    tfidf = sp.load_npz(run / "tfidf_sparse.npz").tocsr()
+    vocab = np.array(json.loads((run / "tfidf_vocabulary.json").read_text(encoding="utf-8")))
+    labels = pd.read_csv(folder / f"labels_k{args.k}.csv")
+    names_df = pd.read_csv(export / "cluster_summary.csv")
+    names = dict(zip(names_df["cluster"], names_df["cluster_name"]))
+    final = pd.read_csv(export / "articles_final.csv", usecols=["article_id", "is_clean"])
+    if len(meta) != x.shape[0] or len(meta) != tfidf.shape[0]:
+        raise SystemExit("Row mismatch between articles_meta.csv and the feature files. Nothing was written.")
+
+    meta = meta.merge(labels[["article_id", "cluster"]], on="article_id", how="left")
+    meta = meta.merge(final, on="article_id", how="left")
+    used = meta["cluster"].notna().to_numpy()
+    lab = meta["cluster"].to_numpy()
+    k = args.k
+    ids = list(range(k))
+    if sorted(int(c) for c in np.unique(lab[used])) != ids:
+        raise SystemExit(f"Expected clusters 0..{k - 1} in labels_k{k}.csv. Nothing was written.")
+
+    centroids = np.vstack([x[used & (lab == c)].mean(axis=0) for c in ids])
+    unit = centroids / np.linalg.norm(centroids, axis=1, keepdims=True)
+    sim = unit @ unit.T
+    xn = x / np.linalg.norm(x, axis=1, keepdims=True)
+
+    rows, blocks = [], []
+    total_inertia = 0.0
+    for c in ids:
+        idx = np.where(used & (lab == c))[0]
+        d2 = ((x[idx] - centroids[c]) ** 2).sum(axis=1)
+        cos = xn[idx] @ unit[c]
+        inertia = float(d2.sum())
+        total_inertia += inertia
+        order = np.argsort(sim[c])[::-1]
+        near = [int(o) for o in order if o != c][:3]
+        clean_n = int(meta.iloc[idx]["is_clean"].fillna(False).astype(bool).sum())
+        mean_tfidf = np.asarray(tfidf[idx].mean(axis=0)).ravel()
+        top_terms = ", ".join(vocab[np.argsort(mean_tfidf)[::-1][:12]])
+        doms = meta.iloc[idx]["domain"].value_counts().head(3)
+        top_sites = "; ".join(f"{d} {v / len(idx):.0%}" for d, v in doms.items())
+        typical = idx[np.argsort(d2)[:3]]
+        rows.append({
+            "cluster": c, "cluster_name": names.get(c, f"cluster {c}"), "articles": len(idx),
+            "clean_articles": clean_n, "inertia": round(inertia, 2),
+            "mean_squared_distance": round(inertia / len(idx), 4),
+            "mean_cosine_to_centroid": round(float(cos.mean()), 4),
+            "nearest_cluster": names.get(near[0], near[0]),
+            "nearest_cluster_similarity": round(float(sim[c, near[0]]), 4),
+            "top_websites": top_sites, "top_terms": top_terms})
+        blocks += [f"### Cluster {c}: {names.get(c, '')}", "",
+                   f"- Articles: {len(idx):,} (clean after flagging: {clean_n:,})",
+                   f"- Inertia: {inertia:,.1f}; mean squared distance to centroid: {inertia / len(idx):.4f}; "
+                   f"mean cosine similarity to centroid: {cos.mean():.3f}",
+                   "- Nearest clusters (centroid cosine similarity): " + "; ".join(
+                       f"{names.get(o, o)} ({sim[c, o]:.2f})" for o in near),
+                   f"- Top websites: {top_sites}", f"- Top words: {top_terms}",
+                   "- Most typical articles (closest to the centroid):"]
+        blocks += [f"    - {str(meta.iloc[i]['title'])[:110]} ({meta.iloc[i]['domain']})" for i in typical]
+        blocks += [""]
+
+    table = pd.DataFrame(rows)
+    scan = folder / "scan_summary.csv"
+    km_inertia = None
+    if scan.exists():
+        s = pd.read_csv(scan)
+        if k in set(s["k"]):
+            km_inertia = float(s.loc[s["k"] == k, "inertia"].iloc[0])
+
+    stamp = f"cluster_details_{datetime.now():%Y%m%d_%H%M%S}"
+    out, n = export / stamp, 1
+    while out.exists():
+        n += 1
+        out = export / f"{stamp}_{n}"
+    out.mkdir(parents=True, exist_ok=False)
+    table.to_csv(out / "cluster_details.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(centroids, index=[names.get(c, c) for c in ids]).to_csv(
+        out / f"centroids_k{k}.csv", encoding="utf-8-sig")
+    pd.DataFrame(sim, index=[names.get(c, c) for c in ids], columns=[names.get(c, c) for c in ids]).round(4).to_csv(
+        out / "centroid_similarity.csv", encoding="utf-8-sig")
+
+    off = sim[~np.eye(k, dtype=bool)]
+    lines = [f"# Cluster details, KMeans k = {k} on sentence embeddings", "",
+             f"- Created: {datetime.now():%Y-%m-%d %H:%M}",
+             f"- Features: all-MiniLM-L6-v2 embeddings of title + AI summary, {x.shape[1]} dimensions",
+             f"- Articles used by KMeans: {int(used.sum()):,} (the others were flagged in rounds 1 and 2 and left out)",
+             f"- Of these, clean after round 3 flagging: {int(table['clean_articles'].sum()):,}",
+             f"- Total inertia (recomputed from the centroids): {total_inertia:,.1f}"
+             + (f"; inertia written by KMeans in scan_summary.csv: {km_inertia:,.1f}" if km_inertia else ""),
+             f"- Cluster sizes: smallest {int(table['articles'].min()):,}, largest {int(table['articles'].max()):,}",
+             f"- Similarity between centroids of different clusters: mean {off.mean():.2f}, highest {off.max():.2f}",
+             "- Centroids are the mean embedding of each cluster (KMeans does not save them); see centroids_k"
+             f"{k}.csv.", "",
+             "## Overview", "",
+             "| cluster | name | articles | clean | inertia | mean cosine to centroid | nearest cluster |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in table.sort_values("articles", ascending=False).itertuples(index=False):
+        lines.append(f"| {r.cluster} | {r.cluster_name} | {r.articles:,} | {r.clean_articles:,} | {r.inertia:,.1f} | "
+                     f"{r.mean_cosine_to_centroid:.3f} | {r.nearest_cluster} ({r.nearest_cluster_similarity:.2f}) |")
+    lines += ["", "## Every cluster", ""] + blocks
+    lines += ["Cluster names were written by hand from the top words and sample titles. A higher mean cosine to the "
+              "centroid means a tighter cluster. Clusters with a high similarity to another cluster overlap with it."]
+    (out / "cluster_details.md").write_text("\n".join(lines), encoding="utf-8")
+
+    print(f"Clusters: {k} | articles used: {int(used.sum()):,} | total inertia {total_inertia:,.1f}"
+          + (f" (KMeans said {km_inertia:,.1f})" if km_inertia else ""))
+    print("Tightest cluster:", table.sort_values("mean_cosine_to_centroid").iloc[-1]["cluster_name"])
+    print("Loosest cluster: ", table.sort_values("mean_cosine_to_centroid").iloc[0]["cluster_name"])
+    print("\nSaved in:", out.resolve())
+
+
+if __name__ == "__main__":
+    main()
+    
